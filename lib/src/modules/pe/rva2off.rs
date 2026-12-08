@@ -253,8 +253,14 @@ mod tests {
             raw_size: 0x10,
         }];
         // Windows maps SizeOfRawData rounded up to FileAlignment (0x200).
-        assert_eq!(rva_to_offset(0x1040, &sections, 0x200, 0x1000), Some(0x240));
-        assert_eq!(rva_to_offset(0x11FF, &sections, 0x200, 0x1000), Some(0x3FF));
+        assert_eq!(
+            rva_to_offset(0x1040, &sections, 0x200, 0x1000),
+            Some(0x240)
+        );
+        assert_eq!(
+            rva_to_offset(0x11FF, &sections, 0x200, 0x1000),
+            Some(0x3FF)
+        );
         // Past the aligned raw size (0x200), still unmapped on disk.
         assert_eq!(rva_to_offset(0x1200, &sections, 0x200, 0x1000), None);
     }
